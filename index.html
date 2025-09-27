@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 300px;
+            animation-name: fadeIn;
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            animation-delay: 0s;
+            animation-iteration-count: 1;
+            animation-direction: normal;
+            animation-fill-mode: none;
+            animation-play-state: running;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #f12711, #f5af19);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition-property: transform, box-shadow;
+            transition-duration: 0.2s, 0.2s;
+            transition-timing-function: ease, ease;
+            transition-delay: 0s, 0s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(241, 39, 17, 0.4);
+        }
+
+        p {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="number" id="a">
+        <button onclick="hesabla()">Click Here</button>
+        <p id="kvadrat"></p>
+        <p id="kub"></p>
+    </div>
+    <script>
+        let a = document.getElementById('a')
+        let kvadrat = document.getElementById('kvadrat')
+        let kub = document.getElementById('kub')
+
+        function hesabla() {
+            kvadrat.innerHTML = `${a.value}- Kvadrati :${a.value ** 2}`
+            kub.innerHTML = `${a.value}- Kubu :${a.value ** 3}`
+        }
+
+    </script>
+</body>
+
+</html>
